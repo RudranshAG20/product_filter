@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dynamic Product Filter with Dropdown using JavaScript DOM Manipulation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      padding: 20px;
+    }
+    .product-list {
+      border: 1px solid #ccc;
+      padding: 10px;
+      width: 300px;
+    }
+    .product-item {
+      border: 1px solid #ddd;
+      padding: 10px;
+      margin: 5px 0;
+      border-radius: 5px;
+    }
+    select {
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="product-list">
+    <h2>Product List</h2>
+    <label for="category">Filter by Category:</label>
+    <select id="category">
+      <option value="All">All</option>
+      <option value="Clothing">Clothing</option>
+      <option value="Electronics">Electronics</option>
+      <option value="Books">Books</option>
+    </select>
+
+    <div id="products">
+      <div class="product-item" data-category="Clothing">T-Shirt</div>
+      <div class="product-item" data-category="Clothing">Jeans</div>
+      <div class="product-item" data-category="Electronics">Headphones</div>
+      <div class="product-item" data-category="Electronics">Smartphone</div>
+      <div class="product-item" data-category="Books">Novel</div>
+      <div class="product-item" data-category="Books">Cookbook</div>
+    </div>
+  </div>
+
+  <script>
+    const categorySelect = document.getElementById('category');
+    const products = document.querySelectorAll('.product-item');
+
+    categorySelect.addEventListener('change', () => {
+      const selectedCategory = categorySelect.value;
+
+      products.forEach(product => {
+        if (selectedCategory === 'All' || product.dataset.category === selectedCategory) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
